@@ -1,6 +1,6 @@
 # Phase 5: Cloud Deployment (GCP)
 
-Offene Detailnotiz zum Cloud-Deployment aus Phase 5. Der aktuelle Arbeitsstand steht in [`docs/TODO.md`](../../TODO.md). Die Anforderungen an das Zielbild („in der Cloud genauso weit wie lokal") stehen als REQ-D01–D06 in [`docs/REQUIREMENTS.md`](../../REQUIREMENTS.md).
+Offene Detailnotiz zum Cloud-Deployment aus Phase 5. Die offenen Todos ruhen seit 2026-12-21 im [Backlog nach der Bachelorarbeit](../backlogs/after-thesis.md). Die Anforderungen an das Zielbild („in der Cloud genauso weit wie lokal") stehen als REQ-D01–D06 in [`docs/REQUIREMENTS.md`](../../REQUIREMENTS.md).
 
 ### Roter Faden der Sub-Phasen (geplant 2026-08-18)
 

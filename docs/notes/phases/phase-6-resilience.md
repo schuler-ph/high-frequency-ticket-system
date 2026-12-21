@@ -1,6 +1,6 @@
 # Phase 6: Optional & Resilience (Maximum Learning)
 
-Offene Detailnotiz zu Resilience-Themen aus Phase 6. Der aktuelle Arbeitsstand steht in [`docs/TODO.md`](../../TODO.md).
+Offene Detailnotiz zu Resilience-Themen aus Phase 6. Die offenen Todos ruhen seit 2026-12-21 im [Backlog nach der Bachelorarbeit](../backlogs/after-thesis.md).
 
 ### Reaper-Job fuer stale pending Orders und Ledger-Reservationen
 
