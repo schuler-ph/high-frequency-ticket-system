@@ -115,6 +115,22 @@
         "args": ["loadtest:smoke (cluster)"]
       },
       {
+        "name": "$(server-environment) Cluster Up",
+        "color": "#61AFEF",
+        "tooltip": "RUNBOOK §4: Datastores (Compose) starten, Topic/Subscription provisionieren, API/Worker/Web-Images bauen und in den kind-Cluster bringen (neu anlegen oder bestehende Pods neu starten), dann warten, bis Gateway (10000) und Prometheus (10007) antworten. Setzt den Zustand nicht zurueck.",
+        "useVsCodeApi": true,
+        "command": "workbench.action.tasks.runTask",
+        "args": ["k8s:stack up"]
+      },
+      {
+        "name": "$(dashboard) Spike Cluster",
+        "color": "#FF8C00",
+        "tooltip": "RUNBOOK §4: Voller Messlauf gegen den kind-Cluster mit k6 auf dieser Maschine. Fragt das Env-Profil ab, setzt die Pods darauf, faehrt ueber den Envoy-Eingang (10000) und liest die Messkette ueber Prometheus (10007). Belege nach artifacts/load-tests/<run-id>/, dauert viele Minuten. Vorher 'Cluster Up'.",
+        "useVsCodeApi": true,
+        "command": "workbench.action.tasks.runTask",
+        "args": ["loadtest:run+report (cluster)"]
+      },
+      {
         "name": "$(remote) Spike Split",
         "color": "#E5C07B",
         "tooltip": "RUNBOOK §4, Zwei-Maschinen-Lauf: k6 via ssh auf dem Generator-PC, Sold-out-Stop per REST. Liest K6_SSH_HOST/K6_REST_URL/K6_REMOTE_DIR/BASE_URL aus packages/env/profiles/split.local.env (gitignoriert, Vorlage: split.local.env.example). System laeuft im kind-Cluster; die Pods werden vorher auf das gewaehlte Profil gesetzt.",

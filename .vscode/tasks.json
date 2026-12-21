@@ -311,6 +311,51 @@
       "problemMatcher": []
     },
     {
+      // Ein Klick fuer beide Faelle: ohne Cluster kettet kind:up alles von
+      // Grund auf; steht der Cluster schon, landen nur die frisch gebauten
+      // eigenen Images im Cluster und die Pods starten neu (Tag bleibt :dev,
+      // ohne Neustart liefen sie auf dem alten Image weiter). k8s:apply setzt
+      // HFTS_ENV auf das Overlay zurueck — den Lauf-Button stoert das nicht,
+      // der setzt das Profil selbst.
+      "label": "k8s:deploy",
+      "detail": "RUNBOOK §4 — Datastores (Compose) + Provision (dev) + Images bauen; dann kind:up, oder bei bestehendem Cluster Images laden, Overlay anwenden und API/Worker/Web neu starten.",
+      "hide": true,
+      "type": "shell",
+      "command": "source \"$HOME/.nvm/nvm.sh\" && nvm use --silent >/dev/null && docker compose up -d && HFTS_ENV=dev pnpm run provision && pnpm run docker:build && if kind get clusters 2>/dev/null | grep -qx hfts; then pnpm run kind:network && kind load docker-image hfts-api:dev hfts-worker:dev hfts-web:dev --name hfts && pnpm run k8s:apply && kubectl --context kind-hfts rollout restart deploy/api deploy/worker deploy/web && kubectl --context kind-hfts rollout status deploy/api --timeout=180s && kubectl --context kind-hfts rollout status deploy/worker --timeout=180s && kubectl --context kind-hfts rollout status deploy/web --timeout=180s; else pnpm run kind:up; fi",
+      "options": { "shell": { "executable": "/bin/zsh", "args": ["-lc"] } },
+      "presentation": { "reveal": "always", "panel": "dedicated", "focus": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "k8s:stack up",
+      "detail": "Cluster-Stack bereitstellen und warten, bis Gateway (10000) und Prometheus (10007) antworten. Fasst den Zustand nicht an — den Reset macht der Lauf selbst.",
+      "hide": true,
+      "dependsOrder": "sequence",
+      "dependsOn": ["k8s:deploy", "k8s:wait-ready"],
+      "problemMatcher": []
+    },
+    {
+      // Wie der Smoke-Lauf gegen den Cluster, aber mit Profil-Rueckfrage. Der
+      // Input wird pro Task-Lauf einmal abgefragt und gilt fuer beide Aufrufe,
+      // Pods und Messkette laufen also garantiert auf demselben Profil.
+      "label": "loadtest:report (cluster)",
+      "detail": "Nur der Lauf selbst: Pods auf das gewaehlte Profil, dann spike:report mit k6 auf dieser Maschine ueber den Gateway-Eingang; ueber 'loadtest:run+report (cluster)' aufrufen.",
+      "hide": true,
+      "type": "shell",
+      "command": "source \"$HOME/.nvm/nvm.sh\" && nvm use --silent >/dev/null && HFTS_ENV='${input:loadtestEnvProfile}' pnpm run k8s:profile && HFTS_ENV='${input:loadtestEnvProfile}' pnpm run spike:report",
+      "options": { "shell": { "executable": "/bin/zsh", "args": ["-lc"] } },
+      "presentation": { "reveal": "always", "panel": "dedicated", "focus": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "loadtest:run+report (cluster)",
+      "detail": "RUNBOOK §4 — co-located Messlauf gegen den kind-Cluster: fragt das Profil ab, prueft Gateway und Prometheus, setzt die Pods auf das Profil und faehrt spike:report mit Belegerhebung nach artifacts/load-tests/<run-id>/. Laufzeit: viele Minuten.",
+      "hide": true,
+      "dependsOrder": "sequence",
+      "dependsOn": ["k8s:wait-ready", "loadtest:report (cluster)"],
+      "problemMatcher": []
+    },
+    {
       // Der Direktlink selbst ist persistente Konfiguration (networksetup am
       // Mac, New-NetIPAddress/Firewall-Regeln am PC) — dieser Check prueft
       // nach dem Zusammenstecken nur, dass alles noch steht: Link, ssh,

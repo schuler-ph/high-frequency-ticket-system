@@ -461,6 +461,8 @@ K6_PROMETHEUS_RW=true pnpm spike             # k6-Metriken live in Grafana (s. u
 
 **Task:** `loadtest:smoke` · **Button:** `Smoke` — derselbe Ablauf mit festem Profil `smoke-test` und ohne Rückfrage (10k Tickets, alles zahlt, ~3 min; prüft nur, ob die Messkette richtig zählt). Das Profil setzt `EXPORT_GRAPHS=false` und `SAVE_ARTIFACTS=false`: keine Panel-PNGs, und die Rohbelege landen im Temp-Verzeichnis statt in `artifacts/load-tests/` — das Urteil auf der Konsole ist das Ergebnis. Gegen den Cluster: **Task** `loadtest:smoke (cluster)` · **Button** `Smoke Cluster` — setzt die Pods per `k8s:profile` auf `smoke-test` und fährt den Lauf über den Gateway-Eingang, ohne Tunnel.
 
+**Messlauf gegen den Cluster per Button:** erst **Task** `k8s:stack up` · **Button** `Cluster Up` — Compose-Datastores, `provision` (dev) und `docker:build`; ohne Cluster dann `kind:up`, sonst eigene Images laden, Overlay anwenden und API/Worker/Web neu starten; wartet auf Gateway und Prometheus, setzt nichts zurück. Danach **Task** `loadtest:run+report (cluster)` · **Button** `Spike Cluster` — fragt das Env-Profil ab, setzt die Pods per `k8s:profile` darauf und fährt `spike:report` co-located über den Gateway-Eingang.
+
 ### Zwei-Maschinen-Lauf (k6 auf dem Generator-PC)
 
 Voraussetzungen: der Cluster aus [Messlauf gegen den Cluster](#messlauf-gegen-den-cluster) (kind bildet den Gateway-Eingang auf `0.0.0.0:10000` ab) und der [eingerichtete Generator-Host](#generator-host-einrichten-windows-pc).
