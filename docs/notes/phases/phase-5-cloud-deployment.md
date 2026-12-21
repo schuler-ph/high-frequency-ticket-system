@@ -11,7 +11,7 @@ hat. Jede Sub-Phase bekommt einen eigenen Planungs-Thread — diese Notiz haelt
 nur fest, **welche Entscheidungen wann** faellig sind und welche ADRs sie
 beruehren. Phase 4.11 wurde hierher aufgeloest (Messkette → 5.3,
 Monitoring → 5.5, verteilter Generator → 5.7); die Freigabe-Regel aus deren
-[Vorspann](../backlogs/cloud-report-automation.md#backlog-report-automation-cloud-faehig-vorspann)
+[Vorspann](../backlogs/cloud-report-automation.md#backlog-report-automation-cloud-fähig-vorspann)
 — Cloud-Arbeit erst nach gemeinsamer GCP-Einarbeitung — gilt fuer 5.4–5.7.
 
 | Sub-Phase                           | Kern                                                                                                                                                                                                                                                                                                                                                                  | Faellige Entscheidungen (ADR-Bezug)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |

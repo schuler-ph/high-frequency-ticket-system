@@ -18,7 +18,7 @@ ADRs: ADR-019 (tsgo), ADR-020 (deterministische Tests & Debug-Guardrails), ADR-0
 
 ## Phase 2: Data Layer & Infrastructure (Local)
 
-Abgeschlossen: `docker-compose.yml` fuer PostgreSQL, Redis und Pub/Sub-Emulator, Reset-/Seed-Skript, Drizzle in `packages/db` mit Schema fuer `tickets`/`orders` und erster Migration, `BuyTicketRequest`-DTO in `packages/types`.
+Abgeschlossen: `docker-compose.yml` für PostgreSQL, Redis und Pub/Sub-Emulator, Reset-/Seed-Skript, Drizzle in `packages/db` mit Schema für `tickets`/`orders` und erster Migration, `BuyTicketRequest`-DTO in `packages/types`.
 
 ADRs: ADR-003 (Drizzle), ADR-008 (Zod-DTOs), ADR-011 (Event-Capacity-Modell). → [Todos](notes/phases/phase-2-data-layer.md)
 
@@ -30,25 +30,25 @@ ADRs: ADR-015 (typed Errors), ADR-016 (strukturiertes Logging), ADR-018 (Ticket-
 
 ## Phase 3.1: Flow Hardening (Korrektheit + Performance)
 
-Abgeschlossen: event-spezifische Redis-Keys, atomare Reservierung mit Publish-Rollback, idempotenter Worker mit Kompensation, `orders`-Modell mit Redis-materialisiertem Status fuer `GET /api/orders/:orderId`, Reconcile-Loop, Flow-Metriken und CI-Guardrails.
+Abgeschlossen: event-spezifische Redis-Keys, atomare Reservierung mit Publish-Rollback, idempotenter Worker mit Kompensation, `orders`-Modell mit Redis-materialisiertem Status für `GET /api/orders/:orderId`, Reconcile-Loop, Flow-Metriken und CI-Guardrails.
 
-ADRs: ADR-017 (Order-Status via Polling), ADR-022 (Reconcile-Loop, abgeloest durch ADR-031), ADR-023 (E2E-Observability). → [Todos](notes/phases/phase-3-1-flow-hardening.md)
+ADRs: ADR-017 (Order-Status via Polling), ADR-022 (Reconcile-Loop, abgelöst durch ADR-031), ADR-023 (E2E-Observability). → [Todos](notes/phases/phase-3-1-flow-hardening.md)
 
 ## Phase 4: Interface & Testing
 
-Abgeschlossen: Next.js-Landingpage mit Verfuegbarkeit, Kaufen-Button und Feedback; k6-Spike mit reaktiver Sold-Out-Erkennung, Baseline A, Sale-Unlock-Gate und die Evidence-/Report-Pipeline.
+Abgeschlossen: Next.js-Landingpage mit Verfügbarkeit, Kaufen-Button und Feedback; k6-Spike mit reaktiver Sold-Out-Erkennung, Baseline A, Sale-Unlock-Gate und die Evidence-/Report-Pipeline.
 
 ADRs: ADR-024 (Sale-Unlock-Gate 425), ADR-025 (reaktive Sold-Out-Orchestrierung). → [Todos](notes/phases/phase-4-load-tests.md) · [Baseline A](reports/baseline-a-2026-07-14/LOAD-TEST-REPORT-2026-07-14.md) · `scripts/load-test/README.md`
 
 ## Phase 4.1: Monitoring & Observability
 
-Abgeschlossen: `prom-client` und `/metrics` in API und Worker, Prometheus/Grafana im Compose, acht Dashboards (API, Order Lifecycle, Completion Latency, Redis, Pub/Sub, Worker Reliability, Reservation & Consistency, DB & Runtime), PromQL gegen fehlende Zero-Serien gehaertet.
+Abgeschlossen: `prom-client` und `/metrics` in API und Worker, Prometheus/Grafana im Compose, acht Dashboards (API, Order Lifecycle, Completion Latency, Redis, Pub/Sub, Worker Reliability, Reservation & Consistency, DB & Runtime), PromQL gegen fehlende Zero-Serien gehärtet.
 
 ADRs: ADR-023 (Nachtrag E2E-Buckets/Throughput), ADR-026 (redis_exporter + DB-/Runtime-Metriken). → [Todos](notes/phases/phase-4-1-observability.md)
 
 ## Phase 4.2: Standard-Flow-Optimierung (vgl. `docs/reports/ANALYSIS-STANDARD-FLOW.md`)
 
-Abgeschlossen: Massnahmen #1–#6, #8, #10 der Standard-Flow-Analyse — atomare Lua-Scripts fuer Reserve und Worker-Finalisierung, Delta-Reconcile, Outcome-Policy im Listener, `processing`-Lock gestrichen, Reservation-Ledger (ZSet) statt Keyspace-SCAN.
+Abgeschlossen: Massnahmen #1–#6, #8, #10 der Standard-Flow-Analyse — atomare Lua-Scripts für Reserve und Worker-Finalisierung, Delta-Reconcile, Outcome-Policy im Listener, `processing`-Lock gestrichen, Reservation-Ledger (ZSet) statt Keyspace-SCAN.
 
 ADRs: ADR-027 (Reservation-Ledger), Updates zu ADR-004/ADR-005. → [Todos](notes/phases/phase-4-2-standard-flow.md) · [Analyse](reports/ANALYSIS-STANDARD-FLOW.md)
 
@@ -89,7 +89,7 @@ ADRs: keine neue; Kontext ADR-028. → [Todos](notes/phases/phase-4-7-api-perfor
 Kleinteilige Verbesserungen am Lasttest-Werkzeug, die beim Fahren der Baseline-D-Vorbereitung aufgefallen sind.
 
 - [x] **Grafana-Panels als PNG exportieren:** alle 48 Panels reproduzierbar im Run-Verzeichnis. → ADR-030, [RUNBOOK §5](RUNBOOK.md#5-auswertung-braucht-keinen-laufenden-stack)
-- [x] **Web im Lasttest-Stack mitstarten:** der `LT Stack`-Button liess das Frontend aus, obwohl es zum Beobachten laeuft; neuer Task `loadtest:web` (Dev-Modus, :10001), `loadtest:stack down` raeumt den Port mit auf. → [RUNBOOK §3](RUNBOOK.md#3-lasttest-stack-hochfahren-gebauter-stand)
+- [x] **Web im Lasttest-Stack mitstarten:** der `LT Stack`-Button liess das Frontend aus, obwohl es zum Beobachten läuft; neuer Task `loadtest:web` (Dev-Modus, :10001), `loadtest:stack down` räumt den Port mit auf. → [RUNBOOK §3](RUNBOOK.md#3-lasttest-stack-hochfahren-gebauter-stand)
 
 ## Phase 4.9: Redis-authoritatives Inventory
 
@@ -103,72 +103,72 @@ Abgeschlossen: `expiresAt` im Vertrag, `expired`-Grabstein statt `DEL` mit Deadl
 
 ADRs: ADR-033 (abgelaufener Checkout als Endzustand), ADR-034 (ein Profil ist eine Datei), ADR-035. → [Plan + Todos](notes/phases/phase-4-10-checkout-expiry.md) · [Gedanken-Notiz](notes/backlogs/checkout-expiry-funnel.md)
 
-## Phase 4.11: Report-Automation cloud-faehig machen (Vorbedingung fuer den GCP-Lasttest)
+## Phase 4.11: Report-Automation cloud-fähig machen (Vorbedingung für den GCP-Lasttest)
 
-- [x] ~~Snapshots, Preflight, Seed-Pfad, verteilter k6-Runner, Monitoring-Quelle.~~ **Aufgeloest 2026-08-18:** die fuenf Todos leben in Phase 5.3, 5.5 und 5.7 weiter. → [Details](notes/backlogs/cloud-report-automation.md#backlog-report-automation-cloud-faehig-vorspann)
+- [x] ~~Snapshots, Preflight, Seed-Pfad, verteilter k6-Runner, Monitoring-Quelle.~~ **Aufgelöst 2026-08-18:** die fünf Todos leben in Phase 5.3, 5.5 und 5.7 weiter. → [Details](notes/backlogs/cloud-report-automation.md#backlog-report-automation-cloud-fähig-vorspann)
 
 ## Phase 4.12: Lokale Baseline C mit getrenntem Lastgenerator (Zwei-Maschinen-Setup)
 
-Abgeschlossen: Zwei-Maschinen-Setup (k6 auf dem Ryzen-PC via ssh-Spawn, SUT auf dem MacBook), Lauf mit getrenntem Generator 2026-08-17 (`degraded`, ~8k it/s, echter Sellout), Transportfehler nach Endpunkt, Profile 4 → 3 konsolidiert, k6-Kardinalitaet begrenzt.
+Abgeschlossen: Zwei-Maschinen-Setup (k6 auf dem Ryzen-PC via ssh-Spawn, SUT auf dem MacBook), Lauf mit getrenntem Generator 2026-08-17 (`degraded`, ~8k it/s, echter Sellout), Transportfehler nach Endpunkt, Profile 4 → 3 konsolidiert, k6-Kardinalität begrenzt.
 
 ADRs: ADR-035 (Profile nach Szenario). → [Todos](notes/phases/phase-4-12-local-generator-split.md) · [Vorspann](notes/backlogs/local-generator-split.md) · [Report](reports/baseline-d-2026-08-17/LOAD-TEST-REPORT-2026-08-17.md) · [RUNBOOK §3](RUNBOOK.md#zwei-maschinen-setup-generator-getrennt-vom-sut)
 
-## Phase 4.13: Baseline F — gueltiger Lauf je Profil
+## Phase 4.13: Baseline F — gültiger Lauf je Profil
 
-Abgeschlossen: Harness und System vorbereitet (Lastform als Profilwerte, komprimierte Zeit, Buckets, Lock-Waits, Pool-Timeout, Index); Baseline F 2026-08-26 mit `system: pass`, `performance: pass`, exaktem Sellout und `benchmark: degraded` (API-Core-Decke ~9k it/s). Referenz fuer 5.6.
+Abgeschlossen: Harness und System vorbereitet (Lastform als Profilwerte, komprimierte Zeit, Buckets, Lock-Waits, Pool-Timeout, Index); Baseline F 2026-08-26 mit `system: pass`, `performance: pass`, exaktem Sellout und `benchmark: degraded` (API-Core-Decke ~9k it/s). Referenz für 5.6.
 
 ADRs: ADR-036 (Performance als drittes Verdict), ADR-037 (Pending-Reaper in eigenem Takt). → [Todos](notes/phases/phase-4-13-baseline-f.md) · [Vorspann](notes/backlogs/baseline-f-valid-runs.md#baseline-f-vorspann) · [Report](reports/baseline-f-2026-08-26/LOAD-TEST-REPORT-2026-08-26.md)
 
 ## Phase 5: Cloud Deployment (GCP)
 
 Roter Faden: erst lokal fertig (5.1–5.3, Basis der Bachelorarbeit), dann Cloud
-(5.4–5.7, Labor der Masterarbeit). Messkette bleibt erhalten, REQ-D03/D05 unveraendert.
+(5.4–5.7, Labor der Masterarbeit). Messkette bleibt erhalten, REQ-D03/D05 unverändert.
 Anforderungen: REQ-D01–D06. → [Details](notes/phases/phase-5-cloud-deployment.md)
 
 Seit 2026-12-21 pausiert: die offenen Todos aus 5.3–5.7 und Phase 6 ruhen im [Backlog nach der Bachelorarbeit](notes/backlogs/after-thesis.md).
 
 ### Phase 5.1 — Containerisierung und lokales Kubernetes
 
-- [x] **Web von Next.js auf Vite-SPA umgestellt (2026-08-27):** statisches `dist/`, kein Node zur Laufzeit; Vorarbeit fuer das Web-Dockerfile (nginx + `index.html`-Fallback). → ADR-039
-- [x] **Env-Profile nach `packages/env/profiles/` verschoben (2026-09-07):** Loader loest `../profiles/` auf; `pnpm deploy` bringt sie ins Image, die `COPY`-Zeile im API-Dockerfile entfaellt. → ADR-041
+- [x] **Web von Next.js auf Vite-SPA umgestellt (2026-08-27):** statisches `dist/`, kein Node zur Laufzeit; Vorarbeit für das Web-Dockerfile (nginx + `index.html`-Fallback). → ADR-039
+- [x] **Env-Profile nach `packages/env/profiles/` verschoben (2026-09-07):** Loader löst `../profiles/` auf; `pnpm deploy` bringt sie ins Image, die `COPY`-Zeile im API-Dockerfile entfällt. → ADR-041
 - [x] **Turbo ist der einzige Build-Einstieg (2026-09-08):** Dep-Ketten aus den Package-Skripten entfernt. → ADR-042
 - [x] **Web ist konfigurationsfrei (2026-09-08):** API same origin, Event-Id als Konstante; `vite build` braucht kein Profil. Setzt eine `/api/`-Proxy-Regel voraus. → ADR-043
-- [x] **Dockerfiles fuer API, Worker, Web (2026-09-08):** Multi-Stage, Runtime-Pfad `dist`, Non-Root; die Images tragen den lokalen Cluster. Bauen und Pushen in CI erst mit der Registry in 5.4. → ADR-046, ADR-019
-- [x] **Arbeitsunfaehigkeit meldet 503 (2026-09-09):** API und Worker markieren dauerhafte Pub/Sub-Fehler; `/health` antwortet 503 mit Grund. Liveness-Probe muss darauf zeigen. → ADR-044
+- [x] **Dockerfiles für API, Worker, Web (2026-09-08):** Multi-Stage, Runtime-Pfad `dist`, Non-Root; die Images tragen den lokalen Cluster. Bauen und Pushen in CI erst mit der Registry in 5.4. → ADR-046, ADR-019
+- [x] **Arbeitsunfähigkeit meldet 503 (2026-09-09):** API und Worker markieren dauerhafte Pub/Sub-Fehler; `/health` antwortet 503 mit Grund. Liveness-Probe muss darauf zeigen. → ADR-044
 - [x] **Smoke-Profil umbenannt und Schnellabbruch (2026-09-09):** `browse-and-buy-smoke` heisst jetzt `smoke-test`; Phase A stoppt sofort, wenn ausverkauft und Ledger leer. → ADR-025 Nachtrag
 - [x] **Manifeste gegen lokalen Cluster, 1 Replica (2026-09-16):** `k8s/base` + `overlays/local`, Datenstores bleiben Compose, `k8s/` in DOCS.md geroutet. → ADR-038, ADR-010-Nachtrag
 
 ### Phase 5.2 — Multi-Replica-Korrektheit lokal
 
 - [x] **N API-Replicas hinter Ingress (2026-09-20):** drei Replicas hinter Envoy Gateway; Rolling Update ohne Requestverlust mit `preStop`. → [Lastverteilung](reports/replica-fanout-2026-09-20.md), [Rolling Update](reports/rolling-update-2026-09-20.md)
-- [x] **Entscheidung Zeitquellen bei Replicas (2026-09-20):** Prozessuhr bleibt; Unlock ist pod-genau, Korridor = Spanne der Pod-Uhren, Inventar unberuehrt. Drift-Nachweis in 5.6. → ADR-024-Nachtrag, ADR-033-Nachtrag
+- [x] **Entscheidung Zeitquellen bei Replicas (2026-09-20):** Prozessuhr bleibt; Unlock ist pod-genau, Korridor = Spanne der Pod-Uhren, Inventar unberührt. Drift-Nachweis in 5.6. → ADR-024-Nachtrag, ADR-033-Nachtrag
 - [x] **Entscheidung Instanzzahl je Komponente (2026-09-21):** API 3 (gesetzt, nicht gemessen), Worker 1, Web 1; Rollout-Strategie explizit `maxUnavailable: 0` / `maxSurge: 1`, `terminationGracePeriodSeconds: 35`. → [Instanzzahlen](ARCHITECTURE.md#instanzzahlen), ADR-031-Nachtrag
-- [x] **Readiness-Probe entschieden (2026-09-21):** eigener `/ready` je Dienst, prueft nur Redis; die Worker-Probe steuert das Rolling Update, nicht Traffic. Ausfall meldet ein Alert (REQ-O04), nicht die Probe. → ADR-044-Nachtrag
+- [x] **Readiness-Probe entschieden (2026-09-21):** eigener `/ready` je Dienst, prüft nur Redis; die Worker-Probe steuert das Rolling Update, nicht Traffic. Ausfall meldet ein Alert (REQ-O04), nicht die Probe. → ADR-044-Nachtrag
 - [x] **API-Proxy aus nginx abgebaut (2026-09-21):** das Gateway besitzt `/api`, `apps/web/nginx.conf` kein `proxy_pass` mehr; `apps`-Profil in Compose und die `docker:run`-Skripte mit entfernt. → ADR-043-Nachtrag
 
 ### Phase 5.3 — Lokal fertig: Split-Lauf gegen den Cluster
 
 Kurs Modul 4. Entschieden 2026-10-04: Monitoring im Cluster, gemessen wird nur gegen den Cluster; Postgres/Redis per `docker exec` bleiben bis 5.6.
 
-- [x] **Gateway im LAN erreichbar (2026-10-04):** fester NodePort 30000 fuer Envoy (EnvoyProxy-Patch), kind-Mapping auf `0.0.0.0:10000`; der Ryzen erreicht die API ohne `port-forward`.
-- [x] **Prometheus in den Cluster (2026-10-04):** Pod-Discovery, Admin-API, Remote-Write-Receiver, Host-Port 10007; Redis-Exporter bleibt in Compose und wird ueber die Host-Adresse gescrapt.
-- [x] **Grafana und Renderer in den Cluster (2026-10-04):** Provisioning als ConfigMaps, Host-Port 10008; Compose traegt danach nur noch Postgres, Redis, Pub/Sub und den Redis-Exporter.
-- [x] **Aggregation bei N Instanzen gefixt (2026-10-04):** 64 Panels klassifiziert, 19 korrigiert; `Kapazitaet` zeigt mit zwei Workern 1 Mio. statt 2 Mio. (REQ-D04). → [Audit](reports/dashboard-aggregation-2026-10-04.md)
-- [x] **Messkette pod-faehig (2026-10-04):** Snapshots, Drain und Sold-out-Quelle aus Prometheus, keine Erst-Serie-Queries, TSDB-Reset ueber Admin-API, Preflight prueft Pods und Profil (`pnpm k8s:profile`). → ADR-047
-- [x] **Smoke-Profil `smoke-test` abgenommen (2026-10-04):** co-located gegen kind, `system=pass`, alle Zaehler exakt 1 000 ueber drei API-Pods. → ADR-035 Nachtrag
+- [x] **Gateway im LAN erreichbar (2026-10-04):** fester NodePort 30000 für Envoy (EnvoyProxy-Patch), kind-Mapping auf `0.0.0.0:10000`; der Ryzen erreicht die API ohne `port-forward`.
+- [x] **Prometheus in den Cluster (2026-10-04):** Pod-Discovery, Admin-API, Remote-Write-Receiver, Host-Port 10007; Redis-Exporter bleibt in Compose und wird über die Host-Adresse gescrapt.
+- [x] **Grafana und Renderer in den Cluster (2026-10-04):** Provisioning als ConfigMaps, Host-Port 10008; Compose trägt danach nur noch Postgres, Redis, Pub/Sub und den Redis-Exporter.
+- [x] **Aggregation bei N Instanzen gefixt (2026-10-04):** 64 Panels klassifiziert, 19 korrigiert; `Kapazität` zeigt mit zwei Workern 1 Mio. statt 2 Mio. (REQ-D04). → [Audit](reports/dashboard-aggregation-2026-10-04.md)
+- [x] **Messkette pod-fähig (2026-10-04):** Snapshots, Drain und Sold-out-Quelle aus Prometheus, keine Erst-Serie-Queries, TSDB-Reset über Admin-API, Preflight prüft Pods und Profil (`pnpm k8s:profile`). → ADR-047
+- [x] **Smoke-Profil `smoke-test` abgenommen (2026-10-04):** co-located gegen kind, `system=pass`, alle Zähler exakt 1 000 über drei API-Pods. → ADR-035 Nachtrag
 
 ## Phase 7: Bachelorarbeit — Tracing-Overhead vs. Trace-Completeness
 
 Seit 2026-12-21 die einzige aktive Arbeit. Betreuung Boris Sedlak (DSG), Abgabe Ende April 2027. Hier steht nur Arbeit am Code und am Messapparat; Lesen und Termine nicht. → [Details](notes/phases/phase-7-bachelor-thesis.md)
 
-- [ ] **Entscheidung Tracing-Stack:** OpenTelemetry-SDK, Collector und Tempo als Messgegenstand; neuer ADR, Verhaeltnis zu ADR-006 und ADR-023 klaeren.
+- [ ] **Entscheidung Tracing-Stack:** OpenTelemetry-SDK, Collector und Tempo als Messgegenstand; neuer ADR, Verhältnis zu ADR-006 und ADR-023 klären.
 - [ ] **API instrumentieren:** HTTP-, Redis- und Publish-Spans (PRODUCER), `traceparent` in die Pub/Sub-Attribute.
 - [ ] **Worker instrumentieren:** CONSUMER-Span aus `traceparent`, pg- und Redis-Spans; API und Worker bilden einen Trace.
-- [ ] **Collector und Tempo im kind-Cluster:** ein Trace ueber die Queue in Grafana sichtbar.
+- [ ] **Collector und Tempo im kind-Cluster:** ein Trace über die Queue in Grafana sichtbar.
 - [ ] **Sampling per Profil:** keins, Head 1/10/100 %, Tail im Collector.
 - [ ] **Drop-Metriken in Prometheus:** SDK-Queue, Collector refused/dropped, Tail-Sampling-Evictions; Drop-Tabelle in der Phasennotiz.
-- [ ] **Ground Truth fuer Completeness:** Latenz und Status je Order unabhaengig von den Traces.
-- [ ] **Kapazitaet ohne Tracing messen** als Bezug fuer 30/60/90 % Auslastung. Lauf nur mit Freigabe.
+- [ ] **Ground Truth für Completeness:** Latenz und Status je Order unabhängig von den Traces.
+- [ ] **Kapazität ohne Tracing messen** als Bezug für 30/60/90 % Auslastung. Lauf nur mit Freigabe.
 - [ ] **Matrix-Runner:** Strategie × Auslastung × Wiederholungen, randomisierte Reihenfolge, Ergebnisablage.
-- [ ] **Overlay fuer die DSG-Server:** Images ueber eine Registry, Datastores im Cluster, Lastgenerator getrennt; Details nach Boris' Antwort.
-- [ ] **Messlaeufe auf den DSG-Servern** (etwa 10 Tage, 200–1000 vCPUs). Lauf nur mit Freigabe.
+- [ ] **Overlay für die DSG-Server:** Images über eine Registry, Datastores im Cluster, Lastgenerator getrennt; Details nach Boris' Antwort.
+- [ ] **Messläufe auf den DSG-Servern** (etwa 10 Tage, 200–1000 vCPUs). Lauf nur mit Freigabe.
