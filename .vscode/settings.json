@@ -93,7 +93,7 @@
       // {
       //   "name": "$(dashboard) Spike Report",
       //   "color": "#FF8C00",
-      //   "tooltip": "RUNBOOK §4: Voller Lasttest mit Belegerhebung → artifacts/load-tests/<run-id>/ (dauert viele Minuten). Fragt zuerst das Env-Profil ab: browse-and-buy-full-speed / browse-and-buy-human-pace / buy-only-full-speed / smoke-test (1k Tickets, alles zahlt, ~3 min, prüft nur, ob die Messkette richtig zählt). Die Auswertung läuft im Anschluss automatisch.",
+      //   "tooltip": "RUNBOOK §4: Voller Lasttest mit Belegerhebung → artifacts/load-tests/<run-id>/ (dauert viele Minuten). Fragt zuerst das Env-Profil ab: browse-and-buy-full-speed / browse-and-buy-human-pace / buy-only-full-speed / smoke-test (10k Tickets, alles zahlt, ~3 min, prüft nur, ob die Messkette richtig zählt). Die Auswertung läuft im Anschluss automatisch.",
       //   "useVsCodeApi": true,
       //   "command": "workbench.action.tasks.runTask",
       //   "args": ["loadtest:run+report"]
@@ -101,7 +101,7 @@
       {
         "name": "$(beaker) Smoke",
         "color": "#56B6C2",
-        "tooltip": "RUNBOOK §4: Smoke-Lauf ohne Rueckfrage (Profil smoke-test): 1k Tickets, alles zahlt, ~3 min, prueft nur, ob die Messkette richtig zaehlt. Laeuft gegen das, was auf 10002/10003 antwortet — Host-Prozesse aus 'LT Stack' genauso wie ein 'kubectl port-forward' auf svc/api und svc/worker im lokalen Cluster (dort traegt die ConfigMap das Profil). Prueft vorher die Bereitschaft, resettet dann selbst; Auswertung laeuft automatisch mit.",
+        "tooltip": "RUNBOOK §4: Smoke-Lauf ohne Rueckfrage (Profil smoke-test): 10k Tickets, alles zahlt, ~3 min, prueft nur, ob die Messkette richtig zaehlt. Laeuft gegen das, was auf 10002/10003 antwortet — Host-Prozesse aus 'LT Stack' genauso wie ein 'kubectl port-forward' auf svc/api und svc/worker im lokalen Cluster (dort traegt die ConfigMap das Profil). Prueft vorher die Bereitschaft, resettet dann selbst; Auswertung laeuft automatisch mit.",
         "useVsCodeApi": true,
         "command": "workbench.action.tasks.runTask",
         "args": ["loadtest:smoke"]
@@ -109,7 +109,7 @@
       {
         "name": "$(beaker) Smoke Cluster",
         "color": "#56B6C2",
-        "tooltip": "Smoke-Lauf gegen den kind-Cluster (Profil smoke-test): setzt die Pods auf das Profil, k6 faehrt ueber den Envoy-Eingang (10000), die Messkette liest ueber Prometheus (10007). Kein Tunnel noetig. 1k Tickets, alles zahlt, ~3 min — prueft, ob die Messkette ueber drei API-Pods richtig zaehlt.",
+        "tooltip": "Smoke-Lauf gegen den kind-Cluster (Profil smoke-test): setzt die Pods auf das Profil, k6 faehrt ueber den Envoy-Eingang (10000), die Messkette liest ueber Prometheus (10007). Kein Tunnel noetig. 10k Tickets, alles zahlt, ~3 min — prueft, ob die Messkette ueber drei API-Pods richtig zaehlt.",
         "useVsCodeApi": true,
         "command": "workbench.action.tasks.runTask",
         "args": ["loadtest:smoke (cluster)"]

@@ -172,12 +172,12 @@ menschliche Denkzeit). Die frueheren Profile `capacity`/`realism`/`checkout`/
   keine Denkzeit — jede Iteration geht direkt `buy`→`pay` und zahlt
   vollstaendig (`PAY_RATE=1`, `CANCEL_RATE=0`). Isoliert den Write-Pfad
   (Reserve + Publish + Worker-Persistenz) ohne die Read-Modelle im Mix.
-- **`smoke-test`** (Phase 5): 1.000 Tickets, Verkauf sofort offen,
-  50 % Checkout, jeder Checkout zahlt — kein Unlock-Gate, kein Cancel, keine
+- **`smoke-test`** (Phase 5): 10.000 Tickets, Verkauf sofort offen,
+  100 % Checkout, jeder Checkout zahlt — kein Unlock-Gate, kein Cancel, keine
   Denkzeit, kein Ablauf. In ~3 Minuten durch. Prueft, ob die Messkette
   **richtig zaehlt**: am Ende muessen `reservations_created`, `orders_accepted`,
   `payments_confirmed`, `orders_completed`, `dbOrders`, `dbTickets` und
-  `funnel_paid` exakt 1.000 sein, `available`/`activeReservations`/Drift 0,
+  `funnel_paid` exakt 10.000 sein, `available`/`activeReservations`/Drift 0,
   Reaper-Freigaben 0. Jede Abweichung ist eine Doppel- oder Fehlzaehlung, kein
   Lastphaenomen. **Kein** Kapazitaetsnachweis, der Name sagt es absichtlich
   (ADR-035 Nachtrag). Erster Kandidat fuer jeden neuen Stack, lokal wie Cloud.
@@ -199,34 +199,34 @@ Die Spalte „Default" unten nennt deshalb keinen Fallback, sondern den Wert, de
 das `browse-and-buy-full-speed`-Profil setzt; die anderen Profile weichen
 bewusst davon ab.
 
-| Variable                         | Wert im Default-Profil                  | Beschreibung                                                                    |
-| -------------------------------- | --------------------------------------- | ------------------------------------------------------------------------------- |
-| `BASE_URL`                       | `http://localhost:10000`                | Gateway-Eingang des Clusters (Envoy, `/api` → API-Pods)                         |
-| `EVENT_ID`                       | `00000000-0000-4000-8000-000000000000`  | Event-ID für Ticket-Requests                                                    |
-| `CHECKOUT_POLL`                  | `false`                                 | `true` aktiviert den `GET /orders/:orderId`-Poll bis `completed`/`failed`       |
-| `CHECKOUT_POLL_MAX_ATTEMPTS`     | `10`                                    | Max. Poll-Versuche pro Order, bevor aufgegeben wird                             |
-| `CHECKOUT_POLL_INTERVAL`         | `1`                                     | Sekunden zwischen zwei Poll-Versuchen                                           |
-| `LOAD_PROFILE`                   | `browse-and-buy-full-speed`             | Profilname fürs Manifest (siehe oben)                                           |
-| `CHECKOUT_SHARE`                 | profilabhängig                          | Anteil der Iterationen, die einen Checkout fahren (Rest: Availability-Read)     |
-| `THINK_TIME_MIN`                 | `0` (human-pace: `1`)                   | minimale Denkzeit (Sekunden) nach dem Reserve                                   |
-| `THINK_TIME_MAX`                 | `0` (human-pace: `18`)                  | maximale Denkzeit (Sekunden) nach dem Reserve                                   |
-| `THINK_TIME_MEAN`                | human-pace: `6`                         | Erwartungswert der truncated-Normal-Denkzeit (komprimierte Zeit, s. o.)         |
-| `THINK_TIME_SIGMA`               | human-pace: `3.5`                       | Streuung — der Stellhebel für den Anteil der Zu-spät-Zahler                     |
-| `K6_WARMUP_RATE`                 | `1000` (smoke: `20`)                    | Rate (it/s) der 45-s-Warm-up-Stage vor dem Ramp (Sale noch gesperrt, 425)       |
-| `K6_TARGET_RATE`                 | `10000` (buy-only: `5000`, smoke: `50`) | Zielrate (it/s) von Ramp-Ziel und Sustain-Stage in Phase A                      |
-| `K6_MAX_VUS`                     | `16000` (human-pace/buy-only: `10000`)  | VU-Deckel in Phase A — muss `Rate × Iterationsdauer` decken, sonst dropped      |
-| `K6_PREALLOCATED_VUS`            | `200` (smoke: `20`)                     | vor dem Ramp allokierte VUs; mehr Concurrency hilft nur unterhalb der API-Decke |
-| `K6_COOLDOWN_RATE`               | `1000`                                  | feste Rate (it/s) der Cool-down-Phase B                                         |
-| `K6_COOLDOWN_MAX_VUS`            | `5000`                                  | VU-Deckel der Cool-down-Phase B                                                 |
-| `PAY_RATE`                       | `0.88` (buy-only: `1`)                  | Anteil der Reservierungen, die bezahlt werden                                   |
-| `CANCEL_RATE`                    | `0.08` (buy-only: `0`)                  | Anteil, der via `cancel` abbricht (Rest = Abbruch ohne Cancel)                  |
-| `SALE_OPENS_IN_SECONDS`          | `60`                                    | Sekunden bis zum Sale-Unlock (an `reset.mjs` weitergereicht)                    |
-| `SPIKE_POLL_INTERVAL_MS`         | `5000`                                  | Intervall der Completion-Counter-Polls, gleich dem Scrape-Intervall             |
-| `SPIKE_SOLDOUT_CONFIRM_POLLS`    | `3`                                     | Anzahl aufeinanderfolgender Polls ohne Fortschritt bis Sold-Out gilt            |
-| `K8S_CONTEXT`                    | `kind-hfts`                             | kubectl-Kontext fuer den Preflight (Pods bereit, Profil, Rollout)               |
-| `SPIKE_GRACEFUL_STOP_TIMEOUT_MS` | `40000`                                 | Timeout fuer den graceful k6-Stop, bevor SIGKILL erzwungen wird                 |
-| `K6_PROMETHEUS_RW`               | `false`                                 | `true` aktiviert k6s Prometheus-Remote-Write (Default **aus**, s. u.)           |
-| `K6_PROMETHEUS_RW_SERVER_URL`    | `http://localhost:10007/api/v1/write`   | Prometheus Remote-Write-Endpoint fuer k6-Metriken                               |
+| Variable                         | Wert im Default-Profil                   | Beschreibung                                                                    |
+| -------------------------------- | ---------------------------------------- | ------------------------------------------------------------------------------- |
+| `BASE_URL`                       | `http://localhost:10000`                 | Gateway-Eingang des Clusters (Envoy, `/api` → API-Pods)                         |
+| `EVENT_ID`                       | `00000000-0000-4000-8000-000000000000`   | Event-ID für Ticket-Requests                                                    |
+| `CHECKOUT_POLL`                  | `false`                                  | `true` aktiviert den `GET /orders/:orderId`-Poll bis `completed`/`failed`       |
+| `CHECKOUT_POLL_MAX_ATTEMPTS`     | `10`                                     | Max. Poll-Versuche pro Order, bevor aufgegeben wird                             |
+| `CHECKOUT_POLL_INTERVAL`         | `1`                                      | Sekunden zwischen zwei Poll-Versuchen                                           |
+| `LOAD_PROFILE`                   | `browse-and-buy-full-speed`              | Profilname fürs Manifest (siehe oben)                                           |
+| `CHECKOUT_SHARE`                 | profilabhängig                           | Anteil der Iterationen, die einen Checkout fahren (Rest: Availability-Read)     |
+| `THINK_TIME_MIN`                 | `0` (human-pace: `1`)                    | minimale Denkzeit (Sekunden) nach dem Reserve                                   |
+| `THINK_TIME_MAX`                 | `0` (human-pace: `18`)                   | maximale Denkzeit (Sekunden) nach dem Reserve                                   |
+| `THINK_TIME_MEAN`                | human-pace: `6`                          | Erwartungswert der truncated-Normal-Denkzeit (komprimierte Zeit, s. o.)         |
+| `THINK_TIME_SIGMA`               | human-pace: `3.5`                        | Streuung — der Stellhebel für den Anteil der Zu-spät-Zahler                     |
+| `K6_WARMUP_RATE`                 | `1000` (smoke: `170`)                    | Rate (it/s) der 45-s-Warm-up-Stage vor dem Ramp (Sale noch gesperrt, 425)       |
+| `K6_TARGET_RATE`                 | `10000` (buy-only: `5000`, smoke: `170`) | Zielrate (it/s) von Ramp-Ziel und Sustain-Stage in Phase A                      |
+| `K6_MAX_VUS`                     | `16000` (human-pace/buy-only: `10000`)   | VU-Deckel in Phase A — muss `Rate × Iterationsdauer` decken, sonst dropped      |
+| `K6_PREALLOCATED_VUS`            | `200` (smoke: `200`)                     | vor dem Ramp allokierte VUs; mehr Concurrency hilft nur unterhalb der API-Decke |
+| `K6_COOLDOWN_RATE`               | `1000`                                   | feste Rate (it/s) der Cool-down-Phase B                                         |
+| `K6_COOLDOWN_MAX_VUS`            | `5000`                                   | VU-Deckel der Cool-down-Phase B                                                 |
+| `PAY_RATE`                       | `0.88` (buy-only: `1`)                   | Anteil der Reservierungen, die bezahlt werden                                   |
+| `CANCEL_RATE`                    | `0.08` (buy-only: `0`)                   | Anteil, der via `cancel` abbricht (Rest = Abbruch ohne Cancel)                  |
+| `SALE_OPENS_IN_SECONDS`          | `60`                                     | Sekunden bis zum Sale-Unlock (an `reset.mjs` weitergereicht)                    |
+| `SPIKE_POLL_INTERVAL_MS`         | `5000`                                   | Intervall der Completion-Counter-Polls, gleich dem Scrape-Intervall             |
+| `SPIKE_SOLDOUT_CONFIRM_POLLS`    | `3`                                      | Anzahl aufeinanderfolgender Polls ohne Fortschritt bis Sold-Out gilt            |
+| `K8S_CONTEXT`                    | `kind-hfts`                              | kubectl-Kontext fuer den Preflight (Pods bereit, Profil, Rollout)               |
+| `SPIKE_GRACEFUL_STOP_TIMEOUT_MS` | `40000`                                  | Timeout fuer den graceful k6-Stop, bevor SIGKILL erzwungen wird                 |
+| `K6_PROMETHEUS_RW`               | `false`                                  | `true` aktiviert k6s Prometheus-Remote-Write (Default **aus**, s. u.)           |
+| `K6_PROMETHEUS_RW_SERVER_URL`    | `http://localhost:10007/api/v1/write`    | Prometheus Remote-Write-Endpoint fuer k6-Metriken                               |
 
 ## k6-Remote-Write ist standardmaessig aus
 

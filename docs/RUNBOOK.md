@@ -451,7 +451,7 @@ pnpm spike:report             # Standard: Last + alle Belege + Report
 SALE_OPENS_IN_SECONDS=0 pnpm spike:report    # sofort offen statt 60s Vorlauf
 HFTS_ENV=browse-and-buy-human-pace pnpm spike:report   # menschliche Denkzeit + Ablauf/Reaper/410
 HFTS_ENV=buy-only-full-speed pnpm spike:report         # nur buy→pay, keine Availability-Reads
-HFTS_ENV=smoke-test pnpm spike:report        # 1k Tickets, sofort offen, alles zahlt, ~3 min — zaehlt die Messkette richtig?
+HFTS_ENV=smoke-test pnpm spike:report        # 10k Tickets, sofort offen, alles zahlt, ~3 min — zaehlt die Messkette richtig?
 K6_PROMETHEUS_RW=true pnpm spike             # k6-Metriken live in Grafana (s. u.)
 ```
 
@@ -459,7 +459,7 @@ K6_PROMETHEUS_RW=true pnpm spike             # k6-Metriken live in Grafana (s. u
 
 **Task:** `loadtest:run+report` — fragt das Env-Profil ab (`browse-and-buy-full-speed` / `browse-and-buy-human-pace` / `buy-only-full-speed`, s. [load-tests/README.md](../load-tests/README.md#lastprofile-load_profile)) und prüft vorher die Bereitschaft · **Button:** `Spike Report`. Die Auswertung aus §5 läuft am Ende des Laufs automatisch mit.
 
-**Task:** `loadtest:smoke` · **Button:** `Smoke` — derselbe Ablauf mit festem Profil `smoke-test` und ohne Rückfrage (1k Tickets, alles zahlt, ~3 min; prüft nur, ob die Messkette richtig zählt). Das Profil setzt `EXPORT_GRAPHS=false` und `SAVE_ARTIFACTS=false`: keine Panel-PNGs, und die Rohbelege landen im Temp-Verzeichnis statt in `artifacts/load-tests/` — das Urteil auf der Konsole ist das Ergebnis. Gegen den Cluster: **Task** `loadtest:smoke (cluster)` · **Button** `Smoke Cluster` — setzt die Pods per `k8s:profile` auf `smoke-test` und fährt den Lauf über den Gateway-Eingang, ohne Tunnel.
+**Task:** `loadtest:smoke` · **Button:** `Smoke` — derselbe Ablauf mit festem Profil `smoke-test` und ohne Rückfrage (10k Tickets, alles zahlt, ~3 min; prüft nur, ob die Messkette richtig zählt). Das Profil setzt `EXPORT_GRAPHS=false` und `SAVE_ARTIFACTS=false`: keine Panel-PNGs, und die Rohbelege landen im Temp-Verzeichnis statt in `artifacts/load-tests/` — das Urteil auf der Konsole ist das Ergebnis. Gegen den Cluster: **Task** `loadtest:smoke (cluster)` · **Button** `Smoke Cluster` — setzt die Pods per `k8s:profile` auf `smoke-test` und fährt den Lauf über den Gateway-Eingang, ohne Tunnel.
 
 ### Zwei-Maschinen-Lauf (k6 auf dem Generator-PC)
 

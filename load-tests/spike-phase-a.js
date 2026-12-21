@@ -9,7 +9,7 @@ import {
 // Lauf im Nachhinein rekonstruierbar bleibt. Ein verteilter Generator (Phase
 // 5.7) teilt die Zielrate ueber Shards auf — mit hartkodierten Groessen ginge
 // das nicht.
-// Warm-up-Rate ist ein Profilwert, seit das Smoke-Profil (1k Tickets, 50 it/s)
+// Warm-up-Rate ist ein Profilwert, seit das Smoke-Profil (10k Tickets, 170 it/s)
 // nicht mit 1.000 RPS vorglühen soll; die Kapazitätsprofile setzen 1000.
 const WARMUP_RATE = requireEnvNumber("K6_WARMUP_RATE");
 const TARGET_RATE = requireEnvNumber("K6_TARGET_RATE");
