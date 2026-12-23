@@ -54,12 +54,12 @@ chat.md
 heas.txt
 
 # LaTeX
-thesis/*.aux
-thesis/*.bbl
-thesis/*.blg
-thesis/*.fdb_latexmk
-thesis/*.fls
-thesis/*.log
-thesis/*.out
-thesis/*.synctex.gz
-thesis/missfont.log
+thesis/paper/*.aux
+thesis/paper/*.bbl
+thesis/paper/*.blg
+thesis/paper/*.fdb_latexmk
+thesis/paper/*.fls
+thesis/paper/*.log
+thesis/paper/*.out
+thesis/paper/*.synctex.gz
+thesis/paper/missfont.log
