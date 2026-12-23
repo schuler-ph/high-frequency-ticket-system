@@ -1,5 +1,87 @@
 \documentclass[conference]{IEEEtran}
 \IEEEoverridecommandlockouts
+\usepackage[utf8]{inputenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\begin{document}
+
+\title{Tracing Overhead vs.\ Trace Completeness (Working Title)}
+
+\author{\IEEEauthorblockN{Philipp Schuler}
+\IEEEauthorblockA{\textit{Distributed Systems Group} \\
+\textit{TU Wien}\\
+Vienna, Austria}
+}
+
+\maketitle
+
+% ======================================================================
+\section{Motivation}
+% Was du auf jeden Fall ganau anschauen und beschreiben musst ist wann/wieso ein "system under heavy load" die spans droppen kann. Das hab ich selbst noch nie experimentell analysiert und soweit Mr Claude mit helfen konnte, liegt das insbesondere auch and der config vom tracing (memory size, etc) selbst. Hier ist die Frage unter welchen Umständen der Ressourenverbrauch vom tracing in Relation überhaupt problematisch werden kann, was zB nicht der Fall wäre wenn das tracing immer nur vergleichsweise 0.01% von dem memory der microservices brauchen würde.
+
+% WIESO machen wir das? WER braucht Tracing?
+% WARUM helfen unsere Ergebnisse, ein System zu verbessern?
+
+
+
+% ======================================================================
+\section{Method}
+
+\subsection{Tracing in Real Systems}
+% Beispiele echter Systeme: Wie wird dort getraced und gesampelt?
+
+
+
+\subsection{Where Tracing Breaks}
+% Hypothesen: WO und WARUM gehen Spans verloren?
+
+
+
+\subsection{Research Questions}
+% Welche Fragen beantworten die Experimente?
+
+
+
+% ======================================================================
+\section{Evaluation}
+
+\subsection{System and Setup}
+% Welches System? Welche Maschinen, und warum getrennt?
+
+
+
+\subsection{Workload}
+% WIESO sind Applikation und Workload realistisch? (Beleg!)
+
+
+
+\subsection{Experiments and Metrics}
+% Was variieren wir, was messen wir, wie oft?
+% Wieso beantwortet das die Research Questions?
+
+
+
+% ======================================================================
+% Zitieren: \cite{zhang2023hindsight}  (Schluessel stehen in references.bib)
+% Die \nocite-Zeile loeschen, sobald dein erstes \cite im Text steht.
+\nocite{zhang2023hindsight}
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
+
+======================================================================
+IEEE-ORIGINALVORLAGE, nur zum Nachschlagen (Tabellen, Formeln, Zitate).
+LaTeX ignoriert alles nach dem \end{document} oben.
+Vor der Einreichung loeschen.
+======================================================================
+
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
 % The preceding line is only needed to identify funding in the first footnote. If that is unneeded, please comment it out.
 \usepackage{cite}
 \usepackage{amsmath,amssymb,amsfonts}
